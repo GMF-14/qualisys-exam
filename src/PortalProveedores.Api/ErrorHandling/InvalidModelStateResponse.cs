@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.Extensions.Options;
 
 namespace PortalProveedores.Api.ErrorHandling;
@@ -33,11 +34,40 @@ internal static class InvalidModelStateResponse
             .GetRequiredService<ProblemDetailsFactory>()
             .CreateValidationProblemDetails(
                 context.HttpContext,
-                context.ModelState,
+                ToClientErrors(context.ModelState),
                 StatusCodes.Status400BadRequest,
                 title: "La solicitud no tiene un formato válido.");
 
         return new ProblemDetailsActionResult(problem);
+    }
+
+    /// <summary>
+    /// Traduce los errores del deserializador a mensajes en español para el cliente.
+    /// </summary>
+    /// <remarks>
+    /// Los mensajes originales (en inglés) incluyen nombres de tipos internos como
+    /// <c>PortalProveedores.Application.Items.CreateItemRequest</c>; solo se conservan en la bitácora.
+    /// Las claves que empiezan con <c>$</c> son rutas JSON (p. ej. <c>$.unitPrice</c>). Si no hay
+    /// ninguna, el problema es el cuerpo en sí (vacío o ausente).
+    /// </remarks>
+    private static ModelStateDictionary ToClientErrors(ModelStateDictionary modelState)
+    {
+        var clientErrors = new ModelStateDictionary();
+
+        foreach (var (key, entry) in modelState)
+        {
+            if (entry.Errors.Count > 0 && key.StartsWith('$'))
+            {
+                clientErrors.AddModelError(key, "El valor no tiene un formato válido (revise el tipo de dato y la sintaxis JSON).");
+            }
+        }
+
+        if (clientErrors.ErrorCount == 0)
+        {
+            clientErrors.AddModelError("body", "El cuerpo de la solicitud es obligatorio y debe ser un JSON válido.");
+        }
+
+        return clientErrors;
     }
 
     /// <summary>

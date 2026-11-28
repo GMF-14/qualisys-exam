@@ -99,7 +99,21 @@ public class ItemsEndpointTests(ApiFixture fixture)
         var problem = await response.ReadJsonAsync();
         Assert.True(problem.TryGetProperty("type", out _));
         Assert.True(problem.TryGetProperty("traceId", out _));
-        Assert.True(problem.TryGetProperty("errors", out _));
+        Assert.True(problem.TryGetProperty("errors", out var errors));
+        // El cliente recibe mensajes en español, sin nombres de tipos internos de la aplicación.
+        Assert.True(errors.TryGetProperty("$.unitPrice", out _));
+        Assert.DoesNotContain("PortalProveedores.", problem.GetRawText());
+    }
+
+    [Fact]
+    public async Task Create_EmptyBody_Returns400WithBodyError()
+    {
+        var response = await _client.PostAsync("/api/items", new StringContent("", Encoding.UTF8, "application/json"));
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
+        var problem = await response.ReadJsonAsync();
+        Assert.True(problem.GetProperty("errors").TryGetProperty("body", out _));
     }
 
     [Fact]
