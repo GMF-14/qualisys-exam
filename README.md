@@ -6,7 +6,7 @@ Construida con **.NET 10 (LTS)**, **ASP.NET Core Web API**, **Entity Framework C
 
 > Documentación complementaria:
 > - [ARQUITECTURA.md](ARQUITECTURA.md): capas, decisiones de diseño y diagramas.
-> - [HERRAMIENTAS_Y_TECNOLOGIAS.md](HERRAMIENTAS_Y_TECNOLOGIAS.md): herramientas, bibliotecas y herramientas externas utilizadas (incluido el asistente de IA).
+> - [HERRAMIENTAS_Y_TECNOLOGIAS.md](HERRAMIENTAS_Y_TECNOLOGIAS.md): herramientas, bibliotecas y herramientas externas utilizadass.
 
 ---
 
