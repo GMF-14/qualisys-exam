@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Http.Json;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -53,6 +54,29 @@ public class ErrorHandlingTests(ApiFixture fixture)
         Assert.Matches(@"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3} [+-]\d{2}:\d{2} \[WRN\] ", entry);
         Assert.Contains("Tipo: NotFoundException", entry);
         Assert.Contains("Mensaje: No se encontró el artículo", entry);
+    }
+
+    [Fact]
+    public async Task ClientError_WhenClientDoesNotAcceptJson_StillReturnsProblemDetailsAndLogsOnce()
+    {
+        using var client = fixture.Factory.CreateClient();
+        var marker = HttpHelpers.UniqueCode("NOJSON");
+        using var request = new HttpRequestMessage(HttpMethod.Post, "/api/stock-entries")
+        {
+            Content = JsonContent.Create(new { itemCode = marker, whsCode = "ALM01", quantity = 1 }),
+        };
+        request.Headers.Accept.ParseAdd("text/plain");
+
+        var response = await client.SendAsync(request);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
+        Assert.Contains(marker, (await response.ReadJsonAsync()).GetProperty("detail").GetString());
+
+        // Una sola línea (WRN) y ningún registro adicional del middleware como excepción no controlada.
+        var lines = fixture.ReadErrorLog().Split('\n');
+        Assert.Single(lines, line => line.Contains(marker) && line.Contains("[WRN]"));
+        Assert.DoesNotContain(lines, line => line.Contains("unhandled exception", StringComparison.OrdinalIgnoreCase));
     }
 
     private sealed class ThrowingWarehouseService(string message) : IWarehouseService

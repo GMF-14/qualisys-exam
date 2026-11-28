@@ -30,12 +30,27 @@ public sealed class GlobalExceptionHandler(
         LogError(httpContext, exception, problem.Status!.Value);
 
         httpContext.Response.StatusCode = problem.Status.Value;
-        return await problemDetailsService.TryWriteAsync(new ProblemDetailsContext
+        var written = await problemDetailsService.TryWriteAsync(new ProblemDetailsContext
         {
             HttpContext = httpContext,
             ProblemDetails = problem,
             Exception = exception,
         });
+
+        // El servicio no escribe nada si el cliente no acepta JSON (p. ej. Accept: text/plain).
+        // Devolver false haría que el middleware registrara la excepción otra vez como no
+        // controlada y respondiera sin detalle; se escribe el ProblemDetails de todos modos.
+        if (!written)
+        {
+            await httpContext.Response.WriteAsJsonAsync(
+                problem,
+                problem.GetType(),
+                options: null,
+                contentType: "application/problem+json",
+                cancellationToken: cancellationToken);
+        }
+
+        return true;
     }
 
     private static ProblemDetails CreateProblemDetails(Exception exception) => exception switch
