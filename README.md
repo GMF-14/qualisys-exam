@@ -134,7 +134,7 @@ Se descartaron a propósito, por ser excesivos para el alcance del examen: **CQR
 
 **SOLID aplicado:**
 - **S** (responsabilidad única): controladores (HTTP), servicios (casos de uso), validadores (entrada), repositorios (datos) y generador de lotes (regla) tienen una sola razón de cambio.
-- **O** (abierto/cerrado): un nuevo tipo de error se agrega como excepción y como un caso del `switch` del manejador global, sin tocar los controladores.
+- **O** (abierto/cerrado): la aplicación se extiende sin modificar lo existente. Por ejemplo, un nuevo caso de uso o endpoint se agrega con sus propias clases (servicio, validador, controlador) y hereda automáticamente el manejo de errores, la validación y la bitácora, sin cambiar las capas ni el código existente.
 - **L** (sustitución de Liskov): las implementaciones de repositorio, del reloj (`TimeProvider` / `FakeTimeProvider`) y de la Unit of Work son intercambiables; las pruebas lo aprovechan.
 - **I** (segregación de interfaces): interfaces pequeñas y específicas (`IWarehouseRepository` es de solo lectura) en lugar de un repositorio genérico con métodos que no aplican.
 - **D** (inversión de dependencias): la capa de aplicación define las interfaces y la infraestructura las implementa.
@@ -313,6 +313,7 @@ Todas las respuestas de error usan el estándar **ProblemDetails (RFC 9457)**, c
 | Regla de negocio incumplida (artículo inexistente o dado de baja, almacén inexistente) | **400** |
 | Recurso inexistente | **404** |
 | `ItemCode` duplicado | **409** |
+| Solicitud rechazada por el servidor web (p. ej. cuerpo demasiado grande) | Su código 4xx (p. ej. **413**) |
 | Error inesperado | **500**, con un mensaje genérico; el detalle técnico solo va a la bitácora |
 
 ```json

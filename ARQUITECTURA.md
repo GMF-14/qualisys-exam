@@ -29,7 +29,7 @@ flowchart TB
     Infrastructure --> SQL
 ```
 
-**Regla de dependencias:** Domain no referencia a nadie. Application solo referencia a Domain. Infrastructure implementa las interfaces que define Application. Api compone todo. La referencia de Api a Infrastructure existe únicamente para llamar a `AddInfrastructure(...)` en `Program.cs`: los controladores nunca usan clases de infraestructura.
+**Regla de dependencias:** Domain no referencia a nadie. Application solo referencia a Domain. Infrastructure implementa las interfaces que define Application. Api compone todo. La referencia de Api a Infrastructure existe únicamente para la composición en `Program.cs` (`AddInfrastructure(...)` y la aplicación opcional de migraciones con `ApplyDatabaseMigrationsAsync()`): los controladores nunca usan clases de infraestructura.
 
 ## 2. Responsabilidades por componente
 
