@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using PortalProveedores.Application.Common.Exceptions;
 using PortalProveedores.Application.Common.Persistence;
 using PortalProveedores.Domain.Entities;
+using PortalProveedores.Infrastructure.Persistence.Converters;
 
 namespace PortalProveedores.Infrastructure.Persistence;
 
@@ -27,6 +28,12 @@ public sealed class PortalProveedoresDbContext(DbContextOptions<PortalProveedore
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(PortalProveedoresDbContext).Assembly);
+    }
+
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+    {
+        // Aplica a DateTime y DateTime? de todas las entidades (ver UtcDateTimeConverter).
+        configurationBuilder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
     }
 
     /// <summary>
