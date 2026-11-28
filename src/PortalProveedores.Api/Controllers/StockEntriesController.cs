@@ -7,6 +7,8 @@ namespace PortalProveedores.Api.Controllers;
 [ApiController]
 [Route("api/stock-entries")]
 [Produces("application/json")]
+// Cualquier endpoint puede terminar en un error inesperado; se documenta una sola vez por controlador.
+[ProducesResponseType<ProblemDetails>(StatusCodes.Status500InternalServerError, "application/problem+json")]
 public sealed class StockEntriesController(IStockEntryService stockEntryService) : ControllerBase
 {
     /// <summary>Registra una entrada de mercancía y genera su número de lote.</summary>

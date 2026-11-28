@@ -8,6 +8,8 @@ namespace PortalProveedores.Api.Controllers;
 [ApiController]
 [Route("api/warehouses")]
 [Produces("application/json")]
+// Cualquier endpoint puede terminar en un error inesperado; se documenta una sola vez por controlador.
+[ProducesResponseType<ProblemDetails>(StatusCodes.Status500InternalServerError, "application/problem+json")]
 public sealed class WarehousesController(IWarehouseService warehouseService) : ControllerBase
 {
     /// <summary>Obtiene la lista de almacenes.</summary>

@@ -11,6 +11,8 @@ namespace PortalProveedores.Api.Controllers;
 [ApiController]
 [Route("api/items")]
 [Produces("application/json")]
+// Cualquier endpoint puede terminar en un error inesperado; se documenta una sola vez por controlador.
+[ProducesResponseType<ProblemDetails>(StatusCodes.Status500InternalServerError, "application/problem+json")]
 public sealed class ItemsController(IItemService itemService) : ControllerBase
 {
     /// <summary>Obtiene la lista de artículos activos.</summary>
