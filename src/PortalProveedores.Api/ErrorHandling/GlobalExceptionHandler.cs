@@ -21,11 +21,24 @@ public sealed class GlobalExceptionHandler(
         "Ocurrió un error inesperado al procesar la solicitud. Si el problema persiste, " +
         "comuníquese con el administrador e indique el traceId de esta respuesta.";
 
+    /// <summary>Código no estándar (popularizado por nginx) para solicitudes abandonadas por el cliente.</summary>
+    private const int ClientClosedRequestStatusCode = 499;
+
     public async ValueTask<bool> TryHandleAsync(
         HttpContext httpContext,
         Exception exception,
         CancellationToken cancellationToken)
     {
+        // Si el cliente cerró la conexión, la cancelación no es un error de la aplicación:
+        // no hay a quién responder y no debe ensuciar la bitácora de errores.
+        if (exception is OperationCanceledException && httpContext.RequestAborted.IsCancellationRequested)
+        {
+            logger.LogInformation("Solicitud cancelada por el cliente: {Request}",
+                $"{httpContext.Request.Method} {httpContext.Request.Path}");
+            httpContext.Response.StatusCode = ClientClosedRequestStatusCode;
+            return true;
+        }
+
         var problem = CreateProblemDetails(exception);
         LogError(httpContext, exception, problem.Status!.Value);
 
