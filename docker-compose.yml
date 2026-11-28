@@ -1,0 +1,72 @@
+# Ejecución completa del Portal de Proveedores: SQL Server + API.
+#   docker compose up --build
+# Requiere un archivo .env en la raíz (copiar .env.example y definir la contraseña).
+#
+# Para ejecutar la API localmente (sin Docker) usando solo este SQL Server:
+#   docker compose up -d sqlserver
+
+name: portal-proveedores
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    # La imagen de SQL Server solo se publica para amd64. En Apple Silicon (arm64)
+    # Docker Desktop la ejecuta con emulación (Rosetta): funciona, pero arranca más lento.
+    platform: linux/amd64
+    container_name: portal-proveedores-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?Defina MSSQL_SA_PASSWORD en el archivo .env (ver .env.example)}"
+    ports:
+      - "${SQL_PORT:-1433}:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    networks:
+      - portal-proveedores
+    # La API no debe intentar conectarse antes de que SQL Server acepte consultas:
+    # el servicio solo se considera "healthy" cuando responde a un SELECT real.
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\" -b -o /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: src/PortalProveedores.Api/Dockerfile
+    image: portal-proveedores-api
+    container_name: portal-proveedores-api
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Production"
+      ConnectionStrings__PortalProveedores: "Server=sqlserver,1433;Database=PortalProveedoresDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=True"
+      # En Docker la base se crea/actualiza al arrancar. La vía manual documentada
+      # sigue siendo Update-Database / dotnet ef database update.
+      Database__ApplyMigrationsOnStartup: "true"
+      ErrorLogging__FilePath: "/app/logs/errores-.log"
+      BusinessTime__TimeZoneId: "America/Hermosillo"
+      Swagger__Enabled: "true"
+    ports:
+      - "${API_PORT:-8080}:8080"
+    volumes:
+      # Volumen con nombre (no carpeta local): hereda el propietario de /app/logs de la imagen,
+      # así el usuario sin privilegios puede escribir también en anfitriones Linux.
+      # Consultar la bitácora: docker compose exec api sh -c 'cat /app/logs/*.log'
+      - api-logs:/app/logs
+    networks:
+      - portal-proveedores
+    restart: unless-stopped
+
+volumes:
+  sqlserver-data:
+  api-logs:
+
+networks:
+  portal-proveedores:
+    name: portal-proveedores-network
