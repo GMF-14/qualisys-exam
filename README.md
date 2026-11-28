@@ -109,7 +109,6 @@ qualisys-exam/
 ├── tests/
 │   ├── PortalProveedores.UnitTests/         # Dominio, validadores, servicios
 │   └── PortalProveedores.IntegrationTests/  # API completa contra SQL Server real
-├── docs/                                  # Enunciado del examen
 ├── docker-compose.yml   .env.example   .dockerignore
 ├── Directory.Build.props                  # Configuración común de compilación
 ├── dotnet-tools.json                      # Herramienta local dotnet-ef
