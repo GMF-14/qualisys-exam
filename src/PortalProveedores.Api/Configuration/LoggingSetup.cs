@@ -1,5 +1,6 @@
 using Serilog;
 using Serilog.Events;
+using Serilog.Filters;
 
 namespace PortalProveedores.Api.Configuration;
 
@@ -28,12 +29,18 @@ internal static class LoggingSetup
             .ReadFrom.Services(services)
             .Enrich.FromLogContext()
             .WriteTo.Console()
-            .WriteTo.File(
-                filePath,
-                restrictedToMinimumLevel: LogEventLevel.Warning,
-                rollingInterval: RollingInterval.Day,
-                outputTemplate: FileOutputTemplate,
-                // Permite que varias instancias (o un visor) lean el archivo mientras se escribe.
-                shared: true));
+            .WriteTo.Logger(errorFile => errorFile
+                // EF Core registra por su cuenta los fallos de base de datos (con la traza completa)
+                // antes de lanzar la excepción, que después registra GlobalExceptionHandler. Se
+                // excluyen del archivo para que cada error aparezca una sola vez y con el formato
+                // fecha/tipo/mensaje; en la consola se conservan para el diagnóstico.
+                .Filter.ByExcluding(Matching.FromSource("Microsoft.EntityFrameworkCore"))
+                .WriteTo.File(
+                    filePath,
+                    restrictedToMinimumLevel: LogEventLevel.Warning,
+                    rollingInterval: RollingInterval.Day,
+                    outputTemplate: FileOutputTemplate,
+                    // Permite que varias instancias (o un visor) lean el archivo mientras se escribe.
+                    shared: true)));
     }
 }
