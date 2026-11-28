@@ -1,0 +1,20 @@
+<Project>
+  <!--
+    Configuración común para todos los proyectos de la solución.
+    Centralizarla evita que cada .csproj repita (y desincronice) las mismas opciones.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!--
+      Se genera el archivo XML de documentación para que OpenAPI/Swagger muestre los comentarios.
+      CS1591 (miembro público sin comentario XML) se desactiva: se documenta lo que aporta
+      información, no cada miembro trivial.
+    -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+</Project>
