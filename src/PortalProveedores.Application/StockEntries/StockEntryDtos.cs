@@ -7,7 +7,7 @@ namespace PortalProveedores.Application.StockEntries;
 /// <param name="WhsCode">Código de un almacén existente.</param>
 /// <param name="Quantity">Cantidad recibida, mayor a cero.</param>
 /// <param name="Tag">TAG alfanumérico opcional (máximo 50 caracteres). Sus últimos 4 caracteres forman parte del lote.</param>
-public sealed record CreateStockEntryRequest(string? ItemCode, string? WhsCode, decimal? Quantity, string? Tag);
+public sealed record CreateStockEntryRequest(string? ItemCode, string? WhsCode, decimal? Quantity, string? Tag = null);
 
 /// <summary>Entrada de mercancía registrada, con el lote generado.</summary>
 public sealed record StockEntryResponse(

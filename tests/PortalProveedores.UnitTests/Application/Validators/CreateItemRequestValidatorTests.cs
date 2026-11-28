@@ -6,7 +6,7 @@ public class CreateItemRequestValidatorTests
 {
     private readonly CreateItemRequestValidator _validator = new();
 
-    private static CreateItemRequest Valid() => new("ART-001", "Tornillo", "Caja con 100 piezas", 10.5m);
+    private static CreateItemRequest Valid() => new("ART-001", "Tornillo", 10.5m, "Caja con 100 piezas");
 
     [Fact]
     public void Validate_ValidRequest_HasNoErrors()

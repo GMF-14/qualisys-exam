@@ -27,7 +27,7 @@ public class ItemServiceTests
     public async Task CreateAsync_ValidRequest_SavesAndReturnsItem()
     {
         var response = await _service.CreateAsync(
-            new CreateItemRequest("ART-001", "  Tornillo  ", null, 12.5m), CancellationToken.None);
+            new CreateItemRequest("ART-001", "  Tornillo  ", 12.5m, null), CancellationToken.None);
 
         Assert.Equal("ART-001", response.ItemCode);
         Assert.Equal("Tornillo", response.ItemName);
@@ -45,7 +45,7 @@ public class ItemServiceTests
         _items.Seed("ART-001", deleted: existingIsDeleted);
 
         await Assert.ThrowsAsync<ConflictException>(() =>
-            _service.CreateAsync(new CreateItemRequest("art-001", "Otro", null, 1m), CancellationToken.None));
+            _service.CreateAsync(new CreateItemRequest("art-001", "Otro", 1m, null), CancellationToken.None));
 
         Assert.Equal(0, _items.AddCalls);
         Assert.Equal(0, _unitOfWork.SaveCalls);
@@ -55,7 +55,7 @@ public class ItemServiceTests
     public async Task CreateAsync_InvalidRequest_ThrowsValidationBeforeTouchingRepository()
     {
         await Assert.ThrowsAsync<ValidationException>(() =>
-            _service.CreateAsync(new CreateItemRequest("", "", null, -1m), CancellationToken.None));
+            _service.CreateAsync(new CreateItemRequest("", "", -1m, null), CancellationToken.None));
 
         Assert.Equal(0, _items.AddCalls);
         Assert.Equal(0, _unitOfWork.SaveCalls);
@@ -67,7 +67,7 @@ public class ItemServiceTests
         var item = _items.Seed("ART-001");
 
         var response = await _service.UpdateAsync(
-            item.Id, new UpdateItemRequest("Nuevo nombre", "Nueva descripción", 99m), CancellationToken.None);
+            item.Id, new UpdateItemRequest("Nuevo nombre", 99m, "Nueva descripción"), CancellationToken.None);
 
         Assert.Equal("ART-001", response.ItemCode);
         Assert.Equal("Nuevo nombre", response.ItemName);
@@ -80,7 +80,7 @@ public class ItemServiceTests
     public async Task UpdateAsync_MissingItem_ThrowsNotFound()
     {
         await Assert.ThrowsAsync<NotFoundException>(() =>
-            _service.UpdateAsync(42, new UpdateItemRequest("Nombre", null, 1m), CancellationToken.None));
+            _service.UpdateAsync(42, new UpdateItemRequest("Nombre", 1m, null), CancellationToken.None));
     }
 
     [Fact]
