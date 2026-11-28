@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
+using Microsoft.Extensions.Options;
 
 namespace PortalProveedores.Api.ErrorHandling;
 
@@ -36,6 +37,32 @@ internal static class InvalidModelStateResponse
                 StatusCodes.Status400BadRequest,
                 title: "La solicitud no tiene un formato válido.");
 
-        return new BadRequestObjectResult(problem) { ContentTypes = { "application/problem+json" } };
+        return new ProblemDetailsActionResult(problem);
+    }
+
+    /// <summary>
+    /// Serializa el <see cref="ValidationProblemDetails"/> ya construido como <c>application/problem+json</c>.
+    /// </summary>
+    /// <remarks>
+    /// No se usa un <see cref="ObjectResult"/> porque el atributo <c>[Produces("application/json")]</c>
+    /// de los controladores reemplaza su tipo de contenido. Tampoco <see cref="IProblemDetailsService"/>,
+    /// porque su escritor para controladores reconstruye el objeto y descarta el diccionario <c>errors</c>.
+    /// </remarks>
+    private sealed class ProblemDetailsActionResult(ValidationProblemDetails problem) : IActionResult
+    {
+        public Task ExecuteResultAsync(ActionContext context)
+        {
+            var httpContext = context.HttpContext;
+            var serializerOptions = httpContext.RequestServices
+                .GetRequiredService<IOptions<JsonOptions>>().Value.JsonSerializerOptions;
+
+            httpContext.Response.StatusCode = problem.Status ?? StatusCodes.Status400BadRequest;
+            return httpContext.Response.WriteAsJsonAsync(
+                problem,
+                problem.GetType(),
+                serializerOptions,
+                contentType: "application/problem+json",
+                cancellationToken: httpContext.RequestAborted);
+        }
     }
 }
