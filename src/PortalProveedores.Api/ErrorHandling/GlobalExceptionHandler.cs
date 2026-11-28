@@ -67,6 +67,10 @@ public sealed class GlobalExceptionHandler(
         NotFoundException => Problem(StatusCodes.Status404NotFound, "Recurso no encontrado.", exception.Message),
         ConflictException => Problem(StatusCodes.Status409Conflict, "Conflicto con el estado actual del recurso.", exception.Message),
 
+        // Errores que Kestrel detecta en la propia solicitud (p. ej. cuerpo demasiado grande → 413).
+        // Son errores del cliente: conservan su código en lugar de convertirse en un 500.
+        BadHttpRequestException badRequest => Problem(badRequest.StatusCode, "La solicitud no es válida.", badRequest.Message),
+
         // El detalle técnico de un error inesperado se escribe solo en la bitácora:
         // exponerlo al cliente podría revelar información interna (rutas, consultas SQL, etc.).
         _ => Problem(StatusCodes.Status500InternalServerError, "Error interno del servidor.", UnexpectedErrorMessage),

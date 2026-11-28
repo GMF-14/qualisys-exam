@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -19,7 +20,7 @@ public class ErrorHandlingTests(ApiFixture fixture)
             builder.ConfigureTestServices(services =>
             {
                 services.RemoveAll<IWarehouseService>();
-                services.AddScoped<IWarehouseService>(_ => new ThrowingWarehouseService(marker));
+                services.AddScoped<IWarehouseService>(_ => new ThrowingWarehouseService(new InvalidOperationException(marker)));
             }));
         using var client = failingFactory.CreateClient();
 
@@ -79,12 +80,31 @@ public class ErrorHandlingTests(ApiFixture fixture)
         Assert.DoesNotContain(lines, line => line.Contains("unhandled exception", StringComparison.OrdinalIgnoreCase));
     }
 
-    private sealed class ThrowingWarehouseService(string message) : IWarehouseService
+    [Fact]
+    public async Task BadHttpRequest_KeepsItsClientErrorStatusInsteadOf500()
+    {
+        // Simula el error que Kestrel lanza cuando el cuerpo excede el límite permitido.
+        await using var factory = fixture.Factory.WithWebHostBuilder(builder =>
+            builder.ConfigureTestServices(services =>
+            {
+                services.RemoveAll<IWarehouseService>();
+                services.AddScoped<IWarehouseService>(_ => new ThrowingWarehouseService(
+                    new BadHttpRequestException("Request body too large.", StatusCodes.Status413PayloadTooLarge)));
+            }));
+        using var client = factory.CreateClient();
+
+        var response = await client.GetAsync("/api/warehouses");
+
+        Assert.Equal(HttpStatusCode.RequestEntityTooLarge, response.StatusCode);
+        Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
+    }
+
+    private sealed class ThrowingWarehouseService(Exception exception) : IWarehouseService
     {
         public Task<IReadOnlyList<WarehouseResponse>> ListAsync(CancellationToken cancellationToken) =>
-            throw new InvalidOperationException(message);
+            throw exception;
 
         public Task<WarehouseResponse> GetByIdAsync(int id, CancellationToken cancellationToken) =>
-            throw new InvalidOperationException(message);
+            throw exception;
     }
 }
