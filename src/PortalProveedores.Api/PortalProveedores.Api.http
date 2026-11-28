@@ -1,0 +1,53 @@
+# Solicitudes de ejemplo para probar la API desde Visual Studio, VS Code (REST Client) o Rider.
+@baseUrl = http://localhost:5081
+
+### Lista de almacenes sembrados
+GET {{baseUrl}}/api/warehouses
+
+### Alta de un artículo
+POST {{baseUrl}}/api/items
+Content-Type: application/json
+
+{
+  "itemCode": "ART-001",
+  "itemName": "Tornillo hexagonal 1/4",
+  "description": "Caja con 100 piezas",
+  "unitPrice": 125.50
+}
+
+### Lista de artículos activos
+GET {{baseUrl}}/api/items
+
+### Modificación de un artículo
+PUT {{baseUrl}}/api/items/1
+Content-Type: application/json
+
+{
+  "itemName": "Tornillo hexagonal 1/4 galvanizado",
+  "description": "Caja con 100 piezas",
+  "unitPrice": 130.00
+}
+
+### Entrada de mercancía con TAG (lote: ALM01-yyyyMMdd-AB12)
+POST {{baseUrl}}/api/stock-entries
+Content-Type: application/json
+
+{
+  "itemCode": "ART-001",
+  "whsCode": "ALM01",
+  "quantity": 10.5,
+  "tag": "PROV2024AB12"
+}
+
+### Entrada sin TAG (lote: ALM01-yyyyMMdd-0000)
+POST {{baseUrl}}/api/stock-entries
+Content-Type: application/json
+
+{
+  "itemCode": "ART-001",
+  "whsCode": "ALM01",
+  "quantity": 3
+}
+
+### Baja lógica de un artículo
+DELETE {{baseUrl}}/api/items/1

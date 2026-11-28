@@ -1,0 +1,18 @@
+# Solo se envía al contexto de construcción lo necesario para compilar la API.
+**/bin/
+**/obj/
+**/logs/
+**/*.user
+**/.vs/
+**/.vscode/
+**/.idea/
+**/.DS_Store
+.git/
+.gitignore
+.env
+.env.*
+tests/
+*.md
+docker-compose*.yml
+**/Dockerfile
+.dockerignore
