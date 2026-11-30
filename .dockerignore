@@ -13,6 +13,7 @@
 .env.*
 tests/
 *.md
+docs/
 docker-compose*.yml
 **/Dockerfile
 .dockerignore
