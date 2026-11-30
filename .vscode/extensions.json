@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "ms-dotnettools.csdevkit",
+    "editorconfig.editorconfig",
+    "ms-azuretools.vscode-containers",
+    "humao.rest-client",
+    "redhat.vscode-xml",
+    "redhat.vscode-yaml"
+  ]
+}

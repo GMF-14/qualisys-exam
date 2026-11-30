@@ -89,6 +89,12 @@ No se usó **FluentAssertions**: a partir de la versión 8 requiere licencia com
 | **curl** | Pruebas manuales de los endpoints durante el desarrollo. |
 | Archivo **`.http`** (`PortalProveedores.Api.http`) | Solicitudes de ejemplo ejecutables desde Visual Studio, Rider o VS Code (extensión REST Client). |
 | **Swagger UI** | Exploración y prueba interactiva de la API. |
+| **`.editorconfig`** + **`dotnet format`** | Estilo de código único (espacios de nombres por archivo, llaves, `var`, nombres, orden de usings) aplicado por cualquier IDE. Con `EnforceCodeStyleInBuild` las infracciones detienen la compilación. |
+| **`.gitattributes`** | Fin de línea LF en el repositorio, sin importar el sistema operativo (el proyecto se desarrolló en macOS y Linux). |
+| **`global.json`** | Fija la banda del SDK de .NET 10 para que todos compilen con la misma versión. |
+| **`.vscode/`** | Extensiones recomendadas, formato al guardar, tareas (compilar, pruebas, formato, migraciones, Docker) y configuración de depuración. |
+| **GitHub Actions** (`.github/workflows/ci.yml`) | Integración continua: verificación de formato, compilación, pruebas unitarias y de integración, y construcción de la imagen de Docker en cada *push* y *pull request*. |
+| **Dependabot** (`.github/dependabot.yml`) | Revisión semanal de actualizaciones de paquetes NuGet, imágenes de Docker y acciones de GitHub. |
 
 ## 7. Herramienta externa: asistente de programación con IA
 

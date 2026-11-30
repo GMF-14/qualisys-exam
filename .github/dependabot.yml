@@ -1,0 +1,23 @@
+# Revisión semanal de dependencias desactualizadas o con vulnerabilidades conocidas.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # Los paquetes de Microsoft (.NET, EF Core, ASP.NET Core) se versionan juntos.
+      microsoft:
+        patterns: ["Microsoft.*", "System.*"]
+      xunit:
+        patterns: ["xunit*"]
+
+  - package-ecosystem: docker
+    directory: /src/PortalProveedores.Api
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
