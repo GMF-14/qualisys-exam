@@ -1,6 +1,6 @@
 # Arquitectura — Portal de Proveedores API
 
-Este documento describe cómo está organizada la solución, por qué se tomó cada decisión importante y cómo interactúan sus componentes. Para instrucciones de ejecución, ver el [README](README.md).
+Este documento describe cómo está organizada la solución, por qué se tomó cada decisión importante y cómo interactúan sus componentes. Para instrucciones de ejecución, ver el [README](../README.md).
 
 ---
 

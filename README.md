@@ -5,8 +5,8 @@ Web API RESTful que sirve como backend de un Portal de Proveedores. Gestiona el 
 Construida con **.NET 10 (LTS)**, **ASP.NET Core Web API**, **Entity Framework Core 10 (Code-First)** y **SQL Server**. Documentada con **OpenAPI 3.1 / Swagger UI**.
 
 > Documentación complementaria:
-> - [ARQUITECTURA.md](ARQUITECTURA.md): capas, decisiones de diseño y diagramas.
-> - [HERRAMIENTAS_Y_TECNOLOGIAS.md](HERRAMIENTAS_Y_TECNOLOGIAS.md): herramientas, bibliotecas y herramientas externas utilizadas (incluido el asistente de IA).
+> - [ARQUITECTURA.md](docs/ARQUITECTURA.md): capas, decisiones de diseño y diagramas.
+> - [HERRAMIENTAS_Y_TECNOLOGIAS.md](docs/HERRAMIENTAS_Y_TECNOLOGIAS.md): herramientas, bibliotecas y herramientas externas utilizadas (incluido el asistente de IA).
 
 ---
 
@@ -68,7 +68,7 @@ Almacenes sembrados: `ALM01` Almacén General, `ALM02` Materia Prima y `ALM03` P
 | Pruebas | xUnit, WebApplicationFactory, Testcontainers (SQL Server real), FakeTimeProvider |
 | Contenedores | Docker, Docker Compose |
 
-El detalle de cada herramienta y el motivo de su elección están en [HERRAMIENTAS_Y_TECNOLOGIAS.md](HERRAMIENTAS_Y_TECNOLOGIAS.md).
+El detalle de cada herramienta y el motivo de su elección están en [HERRAMIENTAS_Y_TECNOLOGIAS.md](docs/HERRAMIENTAS_Y_TECNOLOGIAS.md).
 
 ## 4. Arquitectura
 
@@ -89,7 +89,7 @@ flowchart LR
 | **Infrastructure** | `DbContext`, configuración de entidades, seeding, migraciones e implementación de los repositorios y de la Unit of Work. |
 | **Api** | Controladores delgados, manejo global de excepciones, bitácora, OpenAPI/Swagger y composición de dependencias (`Program.cs`). |
 
-El detalle, con diagramas de flujo, del modelo de datos y de Docker, está en [ARQUITECTURA.md](ARQUITECTURA.md).
+El detalle, con diagramas de flujo, del modelo de datos y de Docker, está en [ARQUITECTURA.md](docs/ARQUITECTURA.md).
 
 ## 5. Estructura del proyecto
 
@@ -109,6 +109,7 @@ qualisys-exam/
 ├── tests/
 │   ├── PortalProveedores.UnitTests/         # Dominio, validadores, servicios
 │   └── PortalProveedores.IntegrationTests/  # API completa contra SQL Server real
+├── docs/                                  # Arquitectura y herramientas utilizadas
 ├── .github/                               # Integración continua (GitHub Actions) y Dependabot
 ├── .vscode/                               # Extensiones, tareas y depuración para VS Code
 ├── docker-compose.yml   .env.example   .dockerignore
