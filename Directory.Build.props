@@ -16,5 +16,16 @@
     -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
+
+    <!--
+      Las reglas de estilo de .editorconfig también se comprueban al compilar (no solo en el IDE):
+      una infracción de nivel "warning" detiene la compilación por TreatWarningsAsErrors.
+    -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+
+  <!-- Compilación reproducible en integración continua (rutas normalizadas en los PDB). -->
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
 </Project>

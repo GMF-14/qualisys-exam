@@ -109,8 +109,13 @@ qualisys-exam/
 ├── tests/
 │   ├── PortalProveedores.UnitTests/         # Dominio, validadores, servicios
 │   └── PortalProveedores.IntegrationTests/  # API completa contra SQL Server real
+├── .github/                               # Integración continua (GitHub Actions) y Dependabot
+├── .vscode/                               # Extensiones, tareas y depuración para VS Code
 ├── docker-compose.yml   .env.example   .dockerignore
+├── .editorconfig                          # Estilo de código (lo aplican el IDE, dotnet format y la compilación)
+├── .gitattributes                         # Fin de línea LF en todos los sistemas operativos
 ├── Directory.Build.props                  # Configuración común de compilación
+├── global.json                            # Versión del SDK de .NET
 ├── dotnet-tools.json                      # Herramienta local dotnet-ef
 └── PortalProveedores.sln
 ```
@@ -347,6 +352,17 @@ Para ejecutar solo las pruebas unitarias (sin Docker):
 ```bash
 dotnet test tests/PortalProveedores.UnitTests
 ```
+
+### Estilo de código e integración continua
+
+El estilo se define en `.editorconfig` y se comprueba al compilar (`EnforceCodeStyleInBuild`), así que una infracción detiene `dotnet build`. Para revisar o aplicar el formato:
+
+```bash
+dotnet format --verify-no-changes   # solo verifica (es lo que ejecuta la integración continua)
+dotnet format                       # corrige el formato
+```
+
+En cada *push* a `main` y en cada *pull request*, GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) verifica el formato, compila, ejecuta las pruebas unitarias y de integración y construye la imagen de Docker.
 
 ## 14. Variables de entorno
 

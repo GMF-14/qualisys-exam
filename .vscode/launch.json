@@ -1,0 +1,15 @@
+{
+  // Depuración de la API con C# Dev Kit (F5).
+  // Requiere una base de datos accesible: "docker: up sqlserver" y la variable
+  // ConnectionStrings__PortalProveedores (ver la sección 8 del README).
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "API (http)",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/src/PortalProveedores.Api/PortalProveedores.Api.csproj",
+      "launchConfigurationId": "TargetFramework=;http"
+    }
+  ]
+}

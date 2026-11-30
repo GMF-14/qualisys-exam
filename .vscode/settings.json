@@ -1,0 +1,42 @@
+{
+  // Formatear al guardar con las reglas de .editorconfig
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    // Ordenar y quitar usings innecesarios al guardar
+    "source.organizeImports": "explicit"
+  },
+  // Fin de línea Unix (LF), igual que .gitattributes
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "[markdown]": {
+    "files.trimTrailingWhitespace": false
+  },
+
+  "[csharp]": {
+    "editor.defaultFormatter": "ms-dotnettools.csharp"
+  },
+  // Que el formateador de C# lea .editorconfig y los analizadores informen en todo el proyecto
+  "dotnet.formatting.organizeImportsOnFormat": true,
+  "omnisharp.enableEditorConfigSupport": true,
+  "dotnet.backgroundAnalysis.analyzerDiagnosticsScope": "fullSolution",
+  "dotnet.defaultSolution": "PortalProveedores.sln",
+
+  "[xml]": {
+    "editor.defaultFormatter": "redhat.vscode-xml"
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+
+  // Ocultar carpetas de compilación del explorador y de las búsquedas
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true
+  },
+  "search.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    "**/Migrations/*.Designer.cs": true
+  }
+}

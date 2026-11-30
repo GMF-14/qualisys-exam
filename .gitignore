@@ -6,6 +6,9 @@
 # dotenv files
 .env
 
+# Material local de referencia (enunciado del examen): no forma parte del repositorio
+docs/*.pdf
+
 # User-specific files
 *.rsuser
 *.suo

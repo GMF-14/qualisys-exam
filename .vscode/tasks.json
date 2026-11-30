@@ -1,0 +1,77 @@
+{
+  // Tareas: Ctrl+Shift+P → "Tasks: Run Task"
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "detail": "Compila la solución",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}/PortalProveedores.sln", "/property:GenerateFullPaths=true", "/consoleloggerparameters:NoSummary"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "test",
+      "detail": "Ejecuta todas las pruebas (las de integración requieren Docker)",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["test", "${workspaceFolder}/PortalProveedores.sln"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "test: unit",
+      "detail": "Ejecuta solo las pruebas unitarias (sin Docker)",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["test", "${workspaceFolder}/tests/PortalProveedores.UnitTests"],
+      "group": "test",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "format",
+      "detail": "Aplica el estilo de .editorconfig a todo el código",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["format", "${workspaceFolder}/PortalProveedores.sln"],
+      "problemMatcher": []
+    },
+    {
+      "label": "ef: database update",
+      "detail": "Aplica las migraciones a la base de la cadena de conexión configurada",
+      "type": "shell",
+      "command": "dotnet tool restore && dotnet ef database update --project src/PortalProveedores.Infrastructure --startup-project src/PortalProveedores.Api",
+      "problemMatcher": []
+    },
+    {
+      "label": "docker: up",
+      "detail": "Levanta SQL Server y la API (http://localhost:8080/swagger)",
+      "type": "shell",
+      "command": "docker compose up -d --build",
+      "problemMatcher": []
+    },
+    {
+      "label": "docker: up sqlserver",
+      "detail": "Levanta solo SQL Server, para depurar la API localmente",
+      "type": "shell",
+      "command": "docker compose up -d sqlserver",
+      "problemMatcher": []
+    },
+    {
+      "label": "docker: down",
+      "detail": "Detiene los contenedores (conserva los datos)",
+      "type": "shell",
+      "command": "docker compose down",
+      "problemMatcher": []
+    },
+    {
+      "label": "docker: logs api",
+      "detail": "Muestra la consola de la API",
+      "type": "shell",
+      "command": "docker compose logs -f api",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}
