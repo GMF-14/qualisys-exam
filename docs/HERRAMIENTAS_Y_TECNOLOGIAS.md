@@ -96,17 +96,13 @@ No se usó **FluentAssertions**: a partir de la versión 8 requiere licencia com
 | **GitHub Actions** (`.github/workflows/ci.yml`) | Integración continua: verificación de formato, compilación, pruebas unitarias y de integración, y construcción de la imagen de Docker en cada *push* y *pull request*. |
 | **Dependabot** (`.github/dependabot.yml`) | Revisión semanal de actualizaciones de paquetes NuGet, imágenes de Docker y acciones de GitHub. |
 
-## 7. Herramienta externa: asistente de programación con IA
+## 7. Uso de un asistente de programación con IA
 
-En cumplimiento del enunciado, se declara que el desarrollo se realizó con la asistencia de **Claude Code** (Anthropic), un asistente de programación basado en inteligencia artificial que se ejecuta en la terminal y en el editor.
+Desarrollé el proyecto con **Claude Code** (Anthropic) como asistente de programación. Mi trabajo fue dirigir el desarrollo, tomar las decisiones técnicas y verificar el resultado; el asistente generó la mayor parte del código, las pruebas y la documentación siguiendo esas decisiones.
 
-**Para qué se utilizó:**
-- Analizar el enunciado y elaborar la lista de requisitos, las ambigüedades y las interpretaciones propuestas (sección 15 del README).
-- Proponer la arquitectura, el modelo de datos y el plan de trabajo.
-- Generar el código fuente, las migraciones, la configuración de Docker, las pruebas y esta documentación.
-- Ejecutar las verificaciones: compilación, migraciones contra SQL Server, pruebas automáticas y ejecución con Docker y en local.
+**Lo que decidí y revisé:**
+- El análisis del enunciado: requisitos, ambigüedades y cómo resolver cada una (sección 15 del README), aprobado antes de escribir código.
+- La arquitectura y las tecnologías, por ejemplo .NET 10 LTS en lugar de .NET 11, y qué patrones descartar por excesivos.
+- Cada fase del desarrollo, verificada con compilación, migraciones contra SQL Server, pruebas automáticas y ejecución en Docker.
 
-**Cómo se utilizó:**
-- El candidato dirigió el trabajo: revisó y aprobó el análisis de requisitos, las interpretaciones de los puntos ambiguos y la arquitectura **antes** de que se escribiera código, y tomó las decisiones técnicas (por ejemplo, mantener .NET 10 LTS en lugar de .NET 11).
-- El desarrollo avanzó por fases con verificación real en cada una, y queda registrado en el historial de git en commits atómicos. Los commits generados con el asistente incluyen la línea `Co-Authored-By: Claude`.
-- El candidato es responsable del resultado y puede explicar y justificar cada decisión técnica.
+**Transparencia:** los commits hechos con el asistente incluyen la línea `Co-Authored-By: Claude`. Puedo explicar y justificar cualquier parte del código.
