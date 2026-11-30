@@ -50,10 +50,8 @@ public sealed class PortalProveedoresDbContext(DbContextOptions<PortalProveedore
         {
             await SaveChangesAsync(cancellationToken);
         }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException
-                                           {
-                                               Number: UniqueIndexViolation or UniqueConstraintViolation,
-                                           })
+        catch (DbUpdateException ex)
+            when (ex.InnerException is SqlException { Number: UniqueIndexViolation or UniqueConstraintViolation })
         {
             throw new ConflictException("Ya existe un registro con el mismo código.");
         }
