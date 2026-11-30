@@ -23,7 +23,7 @@ RUN dotnet publish src/PortalProveedores.Api/PortalProveedores.Api.csproj \
 # ---------- Etapa 2: ejecución ----------
 # La imagen aspnet solo trae el runtime (sin SDK), lo que reduce tamaño y superficie de ataque.
 # Incluye los datos de zonas horarias (tzdata), necesarios para resolver America/Hermosillo.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS final
 WORKDIR /app
 
 # Carpeta de la bitácora de errores, propiedad del usuario sin privilegios que ejecuta la API.
