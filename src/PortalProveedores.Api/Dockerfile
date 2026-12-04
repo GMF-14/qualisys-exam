@@ -4,7 +4,7 @@
 #   docker build -f src/PortalProveedores.Api/Dockerfile .
 
 # ---------- Etapa 1: compilación ----------
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 
 # Primero solo los archivos de proyecto: mientras no cambien las dependencias,
